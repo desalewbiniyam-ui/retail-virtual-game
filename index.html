@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Retail Virtual Game - Cashier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body { font-family: Arial; background:#f2f2f2; padding:20px }
+.card { background:#fff; padding:20px; border-radius:8px; max-width:420px; margin:auto }
+input, button { width:100%; padding:12px; margin:6px 0; font-size:16px }
+button { background:#007bff; color:#fff; border:none; border-radius:5px }
+.result { font-size:18px; font-weight:bold; margin-top:10px }
+</style>
+</head>
+
+<body>
+
+<div class="card" id="login">
+<h2>Cashier Login</h2>
+<input id="pin" placeholder="Enter PIN (1234)" type="password">
+<button onclick="login()">Login</button>
+</div>
+
+<div class="card" id="game" style="display:none">
+<h2>Virtual Numbers Game</h2>
+
+<input id="number" placeholder="Pick number (1-10)" type="number">
+<input id="amount" placeholder="Bet Amount" type="number">
+
+<button onclick="play()">Place Bet</button>
+
+<div class="result" id="result"></div>
+</div>
+
+<script>
+function login(){
+  if(document.getElementById("pin").value=="1234"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("game").style.display="block";
+  } else {
+    alert("Wrong PIN");
+  }
+}
+
+function play(){
+  let pick = Number(document.getElementById("number").value);
+  let amt = Number(document.getElementById("amount").value);
+  let draw = Math.floor(Math.random()*10)+1;
+
+  let text = "Draw Result: " + draw + "<br>";
+
+  if(pick === draw){
+    text += "WIN 🎉 Pay: " + (amt*5);
+  } else {
+    text += "LOSE ❌";
+  }
+
+  document.getElementById("result").innerHTML = text;
+}
+</script>
+
+</body>
+</html>
